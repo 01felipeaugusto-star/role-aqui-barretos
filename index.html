@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rolê Aqui Barretos | Eventos na cidade</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Alfa+Slab+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f1ff;--card:#fff;--ink:#1d1650;--soft:#59537f;--brand:#4b2ee8;--sun:#ffcc29;--pink:#ff4f7b}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14102e;--card:#211b45;--ink:#f3f1ff;--soft:#b9b3e0;--brand:#8f7aff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+.wrap{max-width:1000px;margin:auto;padding:0 18px}
+header{background:#4b2ee8;color:#fff;padding:20px 0 36px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:clamp(2.6rem,9vw,5rem);line-height:.95;margin:32px 0 20px;font-weight:800;max-width:11ch}
+h2{margin:36px 0 14px}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid transparent;border-radius:10px;padding:10px 14px}
+button{cursor:pointer;font-weight:600}
+.cta{background:var(--sun);color:#1d1650}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.ticket{display:flex;background:var(--card);border-radius:14px;overflow:hidden}
+.date{background:var(--sun);color:#1d1650;width:82px;flex:none;display:grid;place-content:center;text-align:center;border-right:4px dashed var(--bg)}
+.date b{font-size:2rem;line-height:1}
+.info{padding:14px;min-width:0}
+.info h3{margin:0 0 4px;line-height:1.15}
+.info p{margin:0 0 10px;color:var(--soft)}
+.info button{border-color:var(--brand);padding:5px 10px;margin-right:6px}
+.feat .date{background:var(--pink)}
+dialog{background:var(--card);color:var(--ink);border:0;border-radius:16px;width:min(520px,92vw);padding:22px}
+dialog::backdrop{background:#1d1650cc}
+dialog a{color:var(--brand);font-weight:600;display:inline-block;margin:0 14px 10px 0}
+#login input,#form input,#form select,#form textarea{width:100%;border-color:var(--soft);margin-bottom:8px}
+footer{margin-top:48px;padding:28px 0;color:var(--soft)}
+/* Visual festa */
+:root{--bg:#fff4d6;--card:#fff;--ink:#3a0d2e;--soft:#7a4a68;--brand:#d10060;--sun:#ffd100;--pink:#ff2d75}
+@media(prefers-color-scheme:dark){:root{--bg:#230a1e;--card:#3a1431;--ink:#fff4d6;--soft:#e5bcd6;--brand:#ff72ad}}
+header{background:linear-gradient(160deg,#ff7a00,#ff2d55 55%,#b3006b);position:relative;padding:20px 0 48px}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-18px;height:18px;background:#ffd100;clip-path:polygon(0 0,100% 0,97.5% 100%,95% 0,92.5% 100%,90% 0,87.5% 100%,85% 0,82.5% 100%,80% 0,77.5% 100%,75% 0,72.5% 100%,70% 0,67.5% 100%,65% 0,62.5% 100%,60% 0,57.5% 100%,55% 0,52.5% 100%,50% 0,47.5% 100%,45% 0,42.5% 100%,40% 0,37.5% 100%,35% 0,32.5% 100%,30% 0,27.5% 100%,25% 0,22.5% 100%,20% 0,17.5% 100%,15% 0,12.5% 100%,10% 0,7.5% 100%,5% 0,2.5% 100%)}
+h1,h2,nav strong,.date b{font-family:"Alfa Slab One",Georgia,serif;font-weight:400}
+h1{color:#fff;text-shadow:4px 4px 0 #6b0040;line-height:1.05}
+nav strong{font-size:1.4rem}
+main{padding-top:14px}
+h2{color:var(--brand)}
+.cta{box-shadow:0 4px 0 #6b0040}
+.ticket{border:3px solid #3a0d2e;box-shadow:5px 5px 0 var(--pink)}
+.date{background:#ff7a00}
+.feat .date{background:#ffd100}
+dialog::backdrop{background:#3a0d2ecc}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <nav><strong>Rolê Aqui</strong><span><button id="conta">Entrar</button> <button class="cta" id="novo">Cadastrar evento</button></span></nav>
+  <h1>Barretos acontece aqui.</h1>
+  <div class="filters">
+    <input id="busca" type="search" placeholder="Buscar evento ou local" aria-label="Buscar">
+    <select id="quando" aria-label="Data"><option value="">Qualquer data</option><option value="hoje">Hoje</option><option value="fds">Fim de semana</option></select>
+    <select id="cat" aria-label="Categoria"><option value="">Todas as categorias</option></select>
+    <select id="preco" aria-label="Preço"><option value="">Qualquer preço</option><option value="0">Grátis</option><option value="30">Até R$ 30</option></select>
+    <select id="bairro" aria-label="Localização"><option value="">Toda Barretos</option></select>
+    <button id="fav" aria-pressed="false">♡ Só favoritos</button>
+  </div>
+</div></header>
+<main class="wrap">
+  <p><small>Os eventos abaixo são exemplos fictícios.</small></p>
+  <div id="lista"></div>
+  <h2>Divulgue no Rolê Aqui</h2>
+  <p>Tem um estabelecimento ou organiza eventos? Cadastre sua programação de graça. Destaques pagos serão oferecidos no futuro.</p>
+</main>
+<footer class="wrap">Confirme data e horário com o organizador antes de sair de casa.</footer>
+<dialog id="det"></dialog>
+<dialog id="login"><form>
+  <h2 style="margin-top:0">Entrar ou criar conta</h2>
+  <button type="button" id="google" class="cta">Entrar com Google</button>
+  <p>Ou use e-mail e senha:</p>
+  <input name="email" type="email" required placeholder="E-mail" aria-label="E-mail">
+  <input name="senha" type="password" required minlength="10" placeholder="Senha (mínimo 10 caracteres)" aria-label="Senha">
+  <p>Só para criar conta:</p>
+  <input name="nome" placeholder="Seu nome ou do estabelecimento" aria-label="Nome">
+  <input name="whatsapp" type="tel" placeholder="WhatsApp com DDD" aria-label="WhatsApp">
+  <button class="cta" value="entrar">Entrar</button> <button value="criar">Criar conta</button> <button type="button" onclick="this.closest('dialog').close()">Fechar</button>
+  <p id="aviso" role="status"></p>
+</form></dialog>
+<dialog id="painel"></dialog>
+<dialog id="form"><form>
+  <h2 style="margin-top:0">Cadastrar evento</h2>
+  <input name="t" required placeholder="Nome do evento" aria-label="Nome do evento">
+  <input name="d" type="date" required aria-label="Data">
+  <input name="h" type="time" required aria-label="Horário">
+  <input name="l" required placeholder="Local e endereço" aria-label="Local">
+  <input name="b" required maxlength="40" placeholder="Bairro" aria-label="Bairro">
+  <input name="link" type="url" required pattern="https://.*" placeholder="Link que comprove o evento (https://)" aria-label="Link de comprovação">
+  <select name="c" aria-label="Categoria"></select>
+  <input name="p" type="number" min="0" step="0.01" placeholder="Preço (0 = grátis)" aria-label="Preço">
+  <textarea name="x" placeholder="Descrição" aria-label="Descrição"></textarea>
+  <button class="cta">Enviar para revisão</button> <button type="button" onclick="this.closest('dialog').close()">Fechar</button>
+  <p id="ok" role="status"></p>
+</form></dialog>
+<script>
+const $=s=>document.querySelector(s);
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const dia=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const sab=(6-new Date().getDay()+7)%7;
+const fds=new Date().getDay()===0?[dia(0)]:[dia(sab),dia(sab+1)];
+const cats=["Música","Festas","Feiras","Esporte","Cultura","Cursos","Família","Comunidade"];
+// Troque estes exemplos por eventos reais (ou carregue do Supabase)
+let eventos=[
+ {id:1,t:"Sertanejo na Praça",d:dia(0),h:"20:00",l:"Praça Central",b:"Centro",c:"Música",p:0,f:true,x:"Show ao ar livre com artistas da região."},
+ {id:2,t:"Feira de Artesanato",d:fds[0],h:"09:00",l:"Parque Municipal",b:"Jardim",c:"Feiras",p:0,f:true,x:"Artesanato, comidas e música."},
+ {id:3,t:"Corrida de Rua 5 km",d:fds.at(-1),h:"07:00",l:"Avenida Principal",b:"Centro",c:"Esporte",p:30,x:"Largada em frente à prefeitura."},
+ {id:4,t:"Oficina de Fotografia",d:dia(9),h:"14:00",l:"Casa da Cultura",b:"Vila Nova",c:"Cursos",p:25,x:"Fotografia com o celular, para iniciantes."},
+ {id:5,t:"Cinema para a Família",d:dia(12),h:"18:30",l:"Centro Comunitário",b:"Jardim",c:"Família",p:0,x:"Sessão gratuita com pipoca."}
+];
+let favs=[];try{favs=JSON.parse(localStorage.getItem("favs"))||[]}catch{}
+const preco=p=>p?"R$ "+p:"Grátis";
+const br=d=>new Date(d+"T12:00").toLocaleDateString("pt-BR");
+cats.forEach(c=>{$("#cat").add(new Option(c));$("#form select").add(new Option(c))});
+[...new Set(eventos.map(e=>e.b))].forEach(b=>$("#bairro").add(new Option(b)));
+const card=e=>{const d=new Date(e.d+"T12:00");return `<article class="ticket ${e.f?"feat":""}"><div class="date"><b>${d.getDate()}</b>${d.toLocaleDateString("pt-BR",{month:"short"})}</div><div class="info"><h3>${e.t}</h3><p>${e.h}, ${e.l}<br>${e.c}, ${preco(e.p)}</p><button data-ver="${e.id}">Ver detalhes</button><button data-fav="${e.id}" aria-label="Favoritar" aria-pressed="${favs.includes(e.id)}">${favs.includes(e.id)?"♥":"♡"}</button></div></article>`};
+const sec=(t,l)=>l.length?`<h2>${t}</h2><div class="grid">${l.map(card).join("")}</div>`:"";
+function render(){
+  const q=$("#busca").value.toLowerCase(),w=$("#quando").value,c=$("#cat").value,p=$("#preco").value,b=$("#bairro").value,so=$("#fav").ariaPressed==="true";
+  const l=eventos.filter(e=>e.d>=dia(0)&&(e.t+e.l).toLowerCase().includes(q)&&(!w||(w==="hoje"?e.d===dia(0):fds.includes(e.d)))&&(!c||e.c===c)&&(!p||e.p<=+p)&&(!b||e.b===b)&&(!so||favs.includes(e.id))).sort((a,z)=>(a.d+a.h).localeCompare(z.d+z.h));
+  const filtrando=q||w||c||p||b||so;
+  $("#lista").innerHTML=!l.length?"<p>Nenhum evento encontrado. Tente outra data ou categoria.</p>":filtrando?sec("Resultados",l):sec("Em destaque",l.filter(e=>e.f))+sec("Hoje",l.filter(e=>e.d===dia(0)))+sec("Fim de semana",l.filter(e=>fds.includes(e.d)))+sec("Próximos eventos",l);
+}
+document.querySelector(".filters").addEventListener("input",render);
+$("#fav").onclick=()=>{$("#fav").ariaPressed=$("#fav").ariaPressed!=="true";render()};
+$("#lista").onclick=ev=>{
+  const {ver,fav}=ev.target.dataset;
+  if(fav){const i=+fav;favs=favs.includes(i)?favs.filter(x=>x!==i):[...favs,i];try{localStorage.setItem("favs",JSON.stringify(favs))}catch{}render()}
+  if(ver){const e=eventos.find(x=>x.id==ver),zap=encodeURIComponent(`${e.t}: ${br(e.d)} às ${e.h}, ${e.l}. Vi no Rolê Aqui!`);
+    $("#det").innerHTML=`<h2 style="margin-top:0">${e.t}</h2><p>${br(e.d)} às ${e.h}<br>${e.l}, ${e.b}<br>${preco(e.p)}</p><p>${e.x}</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.l+", "+e.b+", Barretos SP")}">Ver no mapa</a><a target="_blank" rel="noopener" href="https://wa.me/?text=${zap}">Compartilhar no WhatsApp</a><br><form method="dialog"><button class="cta">Fechar</button></form>`;
+    $("#det").showModal()}
+};
+$("#novo").onclick=()=>{$("#ok").textContent="";$("#form").showModal()};
+$("#form form").onsubmit=ev=>{ev.preventDefault();
+  // Modo demonstração: nada é salvo até conectar o banco de dados
+  $("#ok").textContent="Demonstração: o formulário funciona, mas o envio ainda não é salvo.";ev.target.reset()};
+render();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// Cole aqui os dados do seu projeto (chave "anon" ou "publishable"; NUNCA a secreta)
+const URL_BANCO="https://nzqelkvvcwlockwerxst.supabase.co", CHAVE="sb_publishable_pR55wInZgVR7kYU7tl6vMg_E35ElgLC";
+const db=URL_BANCO&&window.supabase?supabase.createClient(URL_BANCO,CHAVE):null;
+const limpa=v=>String(v??"").replace(/[<>]/g,"").replace(/["'`]/g,"’");
+const arruma=e=>({...e,t:limpa(e.t),l:limpa(e.l),b:limpa(e.b),x:limpa(e.x),h:e.h.slice(0,5),p:+e.p,f:e.destaque});
+let perfil=null;
+async function carregar(){
+  const {data:{user}}=await db.auth.getUser();
+  perfil=user?(await db.from("perfis").select().eq("id",user.id).single()).data:null;
+  $("#conta").textContent=!perfil?"Entrar":perfil.admin?"Moderar":"Sair";
+  const {data,error}=await db.from("eventos").select().eq("status","aprovado").gte("d",dia(0));
+  eventos=error?[]:data.map(arruma);
+  $("#bairro").length=1;
+  [...new Set(eventos.map(e=>e.b))].forEach(b=>$("#bairro").add(new Option(b)));
+  render();
+}
+async function moderar(){
+  const ev=(await db.from("eventos").select("*,perfis(nome,whatsapp)").eq("status","pendente")).data||[];
+  const org=(await db.from("perfis").select().eq("verificado",false)).data||[];
+  const bt=(a,id,t)=>`<button data-a="${a}" data-id="${id}">${t}</button> `;
+  $("#painel").innerHTML="<h2>Eventos pendentes</h2>"+(ev.map(r=>{const e=arruma(r);return `<p><b>${e.t}</b><br>${br(e.d)} ${e.h}, ${e.l}, ${e.b}<br>${preco(e.p)}. ${e.x}<br>Por ${limpa(r.perfis?.nome)} (${limpa(r.perfis?.whatsapp)})<br><a href="${limpa(r.link)}" target="_blank" rel="noopener noreferrer">${limpa(r.link)}</a><br>${bt("aprovado",e.id,"Aprovar")}${bt("recusado",e.id,"Recusar")}</p>`}).join("")||"<p>Nenhum.</p>")
+   +"<h2>Organizadores para liberar</h2>"+(org.map(o=>`<p>${limpa(o.nome)} (${limpa(o.whatsapp)}) ${bt("liberar",o.id,"Liberar")}</p>`).join("")||"<p>Nenhum.</p>")
+   +bt("sair","","Sair da conta")+bt("fechar","","Fechar");
+  if(!$("#painel").open)$("#painel").showModal();
+}
+$("#painel").onclick=async ev=>{
+  const {a,id}=ev.target.dataset;if(!a)return;
+  if(a==="fechar")return $("#painel").close();
+  if(a==="sair"){await db.auth.signOut();$("#painel").close();return carregar()}
+  const r=a==="liberar"?await db.from("perfis").update({verificado:true}).eq("id",id):await db.from("eventos").update({status:a}).eq("id",id);
+  if(r.error)ev.target.textContent="Erro, tente de novo";else{await moderar();carregar()}
+};
+$("#conta").onclick=async()=>{
+  if(perfil?.admin)return moderar();
+  if(perfil){await db.auth.signOut();return carregar()}
+  $("#aviso").textContent=db?"":"Conecte o Supabase para ativar o login.";$("#login").showModal();
+};
+$("#login form").onsubmit=async ev=>{
+  ev.preventDefault();if(!db)return;
+  const {email,senha,nome,whatsapp}=Object.fromEntries(new FormData(ev.target)),criar=ev.submitter?.value==="criar";
+  if(criar&&(!nome||!whatsapp))return $("#aviso").textContent="Preencha nome e WhatsApp para criar a conta.";
+  const {error}=criar?await db.auth.signUp({email,password:senha,options:{data:{nome,whatsapp}}}):await db.auth.signInWithPassword({email,password:senha});
+  if(error)return $("#aviso").textContent="Não deu certo. Confira os dados e se o e-mail já foi confirmado.";
+  if(criar)return $("#aviso").textContent="Conta criada. Confirme pelo link enviado ao seu e-mail.";
+  ev.target.reset();$("#login").close();carregar().then(pedirWhatsapp);
+};
+$("#novo").onclick=()=>{
+  if(db&&!perfil)return $("#conta").click();
+  $("#ok").textContent=db&&!perfil.verificado?"Sua conta ainda aguarda liberação do moderador.":"";$("#form").showModal();
+};
+$("#google").onclick=async()=>{
+  if(!db)return;
+  if(!location.protocol.startsWith("http"))return $("#aviso").textContent="O login com Google só funciona com o site publicado, não com o arquivo aberto do computador.";
+  const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});
+  if(error)$("#aviso").textContent="Não foi possível abrir o login do Google.";
+};
+async function pedirWhatsapp(){
+  if(!perfil||perfil.whatsapp)return;
+  $("#painel").innerHTML=`<form><h2 style="margin-top:0">Falta seu WhatsApp</h2><p>Usamos para confirmar que você é o organizador.</p><input type="tel" name="n" required minlength="10" maxlength="20" placeholder="DDD + número" aria-label="WhatsApp"> <button class="cta">Salvar</button></form>`;
+  $("#painel").showModal();
+  $("#painel form").onsubmit=async ev=>{
+    ev.preventDefault();
+    const {error}=await db.rpc("definir_whatsapp",{numero:ev.target.n.value});
+    if(!error){$("#painel").close();carregar()}
+  };
+}
+if(db){
+  eventos=[];render();document.querySelector("main small").textContent="";
+  $("#form form").onsubmit=async ev=>{
+    ev.preventDefault();
+    const {error}=await db.from("eventos").insert({...Object.fromEntries(new FormData(ev.target)),p:+ev.target.p.value||0});
+    $("#ok").textContent=error?"Não enviado. A conta precisa estar liberada, a data não pode ter passado e o limite é de 3 envios por dia.":"Enviado para revisão.";
+    if(!error)ev.target.reset();
+  };
+  carregar().then(pedirWhatsapp);
+}
+</script>
+</body>
+</html>
